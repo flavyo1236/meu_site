@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia Completo de Git, GitHub e Publicação Web - Júlia Rafaela</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f4f8fb;
+      color: #222;
+      margin: 0;
+    }
+    header {
+      background-color: #0066cc;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    nav {
+      background-color: #eaeaea;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav a {
+      text-decoration: none;
+      color: white;
+      background-color: #0066cc;
+      padding: 10px 15px;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+    nav a:hover {
+      background-color: #004b99;
+    }
+    section {
+      max-width: 1000px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #0066cc;
+      border-left: 5px solid #0066cc;
+      padding-left: 10px;
+    }
+    code, pre {
+      background: #f1f1f1;
+      border-radius: 5px;
+      padding: 5px 10px;
+      display: block;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+    th {
+      background-color: #0066cc;
+      color: white;
+    }
+    footer {
+      text-align: center;
+      background-color: #0066cc;
+      color: white;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Guia Completo de Git, GitHub e Publicação Web</h1>
+    <p>Por Júlia Rafaela da Silva — Publicar Aplicações Web — Prof. Gabriel Caixeta Silva</p>
+  </header>
+ 
+  <nav>
+    <a href="#git">O que é Git</a>
+    <a href="#github">O que é GitHub</a>
+    <a href="#dif">Diferenças</a>
+    <a href="#comandos">Comandos</a>
+    <a href="#repositorio">Criar Repositório</a>
+    <a href="#ligar">Ligar Projeto</a>
+    <a href="#versao">Gerar Versão</a>
+    <a href="#enviar">Enviar ao GitHub</a>
+    <a href="#branches">Branches</a>
+    <a href="#clonar">Clonar Projeto</a>
+    <a href="#vercel">Publicar no Vercel</a>
+  </nav>
+ 
+  <section id="git">
+    <h2> O que é o Git</h2>
+    <p>O <strong>Git</strong> é um sistema de controle de versão distribuído criado por <em>Linus Torvalds</em> em 2005. Ele é usado para registrar todas as alterações realizadas em um projeto, permitindo voltar a versões anteriores, comparar mudanças e colaborar em equipe.</p>
+    <ul>
+      <li>Rastreia o histórico de modificações de arquivos.</li>
+      <li>Permite múltiplas pessoas trabalharem no mesmo projeto.</li>
+      <li>Facilita o controle de versões de software e sites.</li>
+      <li>Usado através do terminal (ex: Git Bash).</li>
+    </ul>
+    <p><strong>Comando inicial:</strong></p>
+    <pre>git config --global user.name "Seu Nome"
+git config --global user.email seu@email.com</pre>
+  </section>
+ 
+  <section id="github">
+    <h2> O que é o GitHub</h2>
+    <p>O <strong>GitHub</strong> é uma plataforma online que hospeda repositórios Git. Ele é usado para armazenar projetos, colaborar com outros programadores e publicar códigos de forma pública ou privada.</p>
+    <ul>
+      <li>Permite compartilhar projetos e portfólios.</li>
+      <li>Facilita o trabalho em equipe com pull requests e issues.</li>
+      <li>Integração com plataformas como <strong>Vercel</strong> e <strong>Netlify</strong>.</li>
+      <li>Permite automações e documentações via README.md.</li>
+    </ul>
+  </section>
+ 
+  <section id="dif">
+    <h2> Diferenças entre Git e GitHub</h2>
+    <table>
+      <tr><th>Git</th><th>GitHub</th></tr>
+      <tr><td>Ferramenta de controle de versão local.</td><td>Plataforma online que hospeda projetos Git.</td></tr>
+      <tr><td>Usado via linha de comando.</td><td>Usado via site/aplicativo.</td></tr>
+      <tr><td>Exemplo: <code>git commit -m "mensagem"</code></td><td>Exemplo: <code>git push origin main</code></td></tr>
+      <tr><td>Gerencia histórico de versões.</td><td>Permite compartilhar e colaborar em repositórios.</td></tr>
+    </table>
+  </section>
+ 
+  <section id="comandos">
+    <h2> Principais Comandos Linux e Git</h2>
+    <h3> Comandos Linux úteis no Git Bash</h3>
+    <pre>cd nome_da_pasta          → entrar em uma pasta
+ls                        → listar o conteúdo da pasta
+mkdir nome_da_pasta       → criar uma nova pasta
+rm -r nome_da_pasta       → remover uma pasta
+mv antigo novo            → renomear arquivo ou mover
+cp arquivo destino/       → copiar arquivo</pre>
+ 
+    <h3> Comandos Git essenciais</h3>
+    <pre>git init                  → inicializa o repositório
+git add .                 → adiciona arquivos para commit
+git commit -m "msg"       → cria uma versão (commit)
+git status                → verifica alterações
+git log                   → mostra o histórico
+git diff                  → exibe diferenças entre versões
+git remote -v             → mostra repositório remoto configurado</pre>
+  </section>
+ 
+  <section id="repositorio">
+    <h2> Criando um Repositório no GitHub</h2>
+    <ol>
+      <li>Entre no <a href="https://github.com" target="_blank">GitHub</a> e faça login.</li>
+      <li>Clique em <strong>New Repository</strong>.</li>
+      <li>Adicione o nome, ex: <code>meu-site</code>.</li>
+      <li>Escolha a visibilidade (<em>Public</em> ou <em>Private</em>).</li>
+      <li>Adicione o arquivo <code>README.md</code> se desejar.</li>
+      <li>Clique em <strong>Create Repository</strong>.</li>
+    </ol>
+  </section>
+ 
+  <section id="ligar">
+    <h2> Ligar o Git a um Projeto Existente</h2>
+    <pre>git init
+git remote add origin https://github.com/usuario/repositorio.git
+git branch -M main
+git add .
+git commit -m "Versão inicial"
+git push -u origin main</pre>
+  </section>
+ 
+  <section id="versao">
+    <h2> Gerar uma Versão (Commit)</h2>
+    <p>Um <strong>commit</strong> é como uma “foto” do estado atual do projeto. Ele registra as alterações feitas.</p>
+    <pre>git add .
+git commit -m "Atualização da seção de comandos"</pre>
+  </section>
+ 
+  <section id="branches">
+    <h2> Trabalhando com Branches</h2>
+    <p>Branches são ramificações do projeto, usadas para testar novas ideias sem alterar o código principal.</p>
+    <pre>git branch nova-feature       → cria nova branch
+git checkout nova-feature     → muda para branch
+# depois de editar arquivos
+git add .
+git commit -m "Nova função criada"
+git checkout main             → volta para branch principal
+git merge nova-feature        → une alterações</pre>
+  </section>
+ 
+  <section id="clonar">
+    <h2> Clonar um Projeto do GitHub</h2>
+    <p>Para copiar um repositório do GitHub para seu computador, use:</p>
+    <pre>git clone https://github.com/usuario/repositorio.git</pre>
+  </section>
+ 
+  <section id="enviar">
+    <h2> Enviar Projeto para o GitHub</h2>
+    <p>Depois de configurar o repositório remoto, envie com:</p>
+    <pre>git push origin main</pre>
+  </section>
+ 
+  <section id="vercel">
+    <h2> Publicar o Projeto no Vercel</h2>
+    <ol>
+      <li>Acesse <a href="https://vercel.com" target="_blank">Vercel</a> e crie uma conta.</li>
+      <li>Conecte sua conta GitHub à Vercel.</li>
+      <li>Escolha o repositório do projeto.</li>
+      <li>Clique em <strong>Deploy</strong>.</li>
+      <li>Após o carregamento, seu site estará online em um link do tipo: <code>https://meusite.vercel.app</code>.</li>
+    </ol>
+  </section>
+ 
+  <footer>
+    <p><strong>Desenvolvido por:</strong> Júlia Rafaela da Silva — Unidade Curricular: Publicar Aplicações Web</p>
+    <p><strong>Professor:</strong> Gabriel Caixeta Silva | <strong>Instituição:</strong> SENAI | <strong>Ano:</strong> 2025</p>
+  </footer>
+</body>
+</html>
+ 
